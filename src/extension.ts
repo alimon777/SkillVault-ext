@@ -6,6 +6,7 @@ import type { Manifest, ManifestEntry, AppliedSkill } from "./core/types";
 import { detectIde } from "./adapters/ide-adapters";
 import { getSidebarHtml, type SidebarState } from "./views/sidebar";
 import { getSkillFormHtml, type SkillFormData } from "./views/skill-form";
+import { registerMcpTools } from "./mcp/tools";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -33,6 +34,13 @@ export function activate(context: vscode.ExtensionContext) {
   statusBarItem.command = "skillvault.sidebar.focus";
   statusBarItem.show();
   context.subscriptions.push(statusBarItem);
+
+  // ── MCP Tools — accessible from Copilot Chat, Cursor, etc. ──
+  registerMcpTools(
+    context,
+    () => githubClient,
+    () => manifest
+  );
 
   // ── Commands ──
   context.subscriptions.push(

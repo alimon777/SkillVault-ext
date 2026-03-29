@@ -47,7 +47,7 @@ export function getSidebarHtml(state: SidebarState): string {
             ${isOutdated ? `<button class="icon-btn icon-sync" data-path="${escapeHtml(s.path)}" title="Remote has changed — click to sync">&#8645;</button>` : ""}
             <button class="icon-btn icon-fav ${isFav ? "fav-active" : ""}" data-path="${escapeHtml(s.path)}" title="${isFav ? "Remove from favorites" : "Add to favorites"}">&#9733;</button>
             <button class="icon-btn icon-preview" data-path="${escapeHtml(s.path)}" title="Preview / Edit">&#9998;</button>
-            <button class="icon-btn icon-apply ${isApplied ? "applied-active" : ""}" data-path="${escapeHtml(s.path)}" title="${isApplied ? "Already applied" : "Apply to workspace"}" ${isApplied ? "disabled" : ""}>&#10003;</button>
+            <button class="icon-btn icon-apply ${isApplied ? "applied-active" : ""}" data-path="${escapeHtml(s.path)}" title="${isApplied ? "Remove from workspace" : "Apply to workspace"}">&#10003;</button>
           </div>
         </div>
         <div class="skill-tags">
@@ -489,10 +489,15 @@ export function getSidebarHtml(state: SidebarState): string {
   }
 
   /* ── Card actions ── */
-  document.querySelectorAll('.icon-apply:not([disabled])').forEach(btn => {
+  document.querySelectorAll('.icon-apply').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      vscode.postMessage({ command: 'apply', path: btn.dataset.path });
+      const isApplied = btn.classList.contains('applied-active');
+      if (isApplied) {
+        vscode.postMessage({ command: 'removeApplied', path: btn.dataset.path });
+      } else {
+        vscode.postMessage({ command: 'apply', path: btn.dataset.path });
+      }
     });
   });
 

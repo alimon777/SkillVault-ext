@@ -6,7 +6,7 @@
   "publisher": "alimon",
   "license": "AGPL-3.0",
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.99.0"
   },
   "categories": [
     "Other"
@@ -94,6 +94,228 @@
       {
         "command": "skillvault.openLocalFile",
         "title": "SkillVault: Open Applied Instructions File"
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "skillvault_search_skills",
+        "displayName": "Search Skills",
+        "toolReferenceName": "skillvault_search_skills",
+        "modelDescription": "Search the SkillVault library for AI instruction skills by name, tag, or technology. Returns matching skill names, paths, tags, and AI targets.",
+        "description": "Search the SkillVault library for AI instruction skills by name, tag, or technology.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search term to match against skill names, tags, tech, or AI targets."
+            }
+          },
+          "required": ["query"]
+        }
+      },
+      {
+        "name": "skillvault_list_skills",
+        "displayName": "List All Skills",
+        "toolReferenceName": "skillvault_list_skills",
+        "modelDescription": "List every AI instruction skill available in the connected SkillVault GitHub repository, including names, paths, and tags.",
+        "description": "List every skill in the connected SkillVault repository.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "skillvault_get_skill",
+        "displayName": "Get Skill Content",
+        "toolReferenceName": "skillvault_get_skill",
+        "modelDescription": "Fetch the full markdown content and metadata (tags, tech stack, AI targets, version) for a specific SkillVault skill by its file path.",
+        "description": "Fetch the full markdown content and metadata for a specific skill by its file path.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The file path of the skill in the repo (e.g. skills/react-hooks.md)."
+            }
+          },
+          "required": ["path"]
+        }
+      },
+      {
+        "name": "skillvault_apply_skill",
+        "displayName": "Apply Skill",
+        "toolReferenceName": "skillvault_apply_skill",
+        "modelDescription": "Apply a SkillVault skill to the current workspace, writing its instructions to the active AI assistant's config file (e.g. .github/copilot-instructions.md).",
+        "description": "Apply a SkillVault skill to the current workspace so it becomes active for AI assistants.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The file path of the skill to apply (e.g. skills/react-hooks.md)."
+            }
+          },
+          "required": ["path"]
+        }
+      },
+      {
+        "name": "skillvault_list_applied",
+        "displayName": "List Applied Skills",
+        "toolReferenceName": "skillvault_list_applied",
+        "modelDescription": "List all SkillVault skills currently applied and active in this workspace, including when each was applied.",
+        "description": "List all SkillVault skills currently applied to the workspace.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "skillvault_remove_applied",
+        "displayName": "Remove Applied Skill",
+        "toolReferenceName": "skillvault_remove_applied",
+        "modelDescription": "Remove a previously applied SkillVault skill from the current workspace. Requires user confirmation.",
+        "description": "Remove an applied skill from the workspace.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The file path of the applied skill to remove (e.g. skills/react-hooks.md)."
+            }
+          },
+          "required": ["path"]
+        }
+      },
+      {
+        "name": "skillvault_create_skill",
+        "displayName": "Create Skill",
+        "toolReferenceName": "skillvault_create_skill",
+        "modelDescription": "Create a new AI instruction skill in the connected SkillVault GitHub repository. Writes a markdown file with YAML frontmatter. Requires user confirmation before writing to GitHub.",
+        "description": "Create a new skill in the GitHub repository.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Name of the new skill."
+            },
+            "content": {
+              "type": "string",
+              "description": "Markdown body content for the skill instructions."
+            },
+            "tags": {
+              "type": "string",
+              "description": "Comma-separated tags (e.g. 'testing, best-practices')."
+            },
+            "tech": {
+              "type": "string",
+              "description": "Comma-separated technologies (e.g. 'react, typescript')."
+            },
+            "ai": {
+              "type": "string",
+              "description": "Comma-separated AI targets (e.g. 'copilot, cursor')."
+            },
+            "version": {
+              "type": "string",
+              "description": "Version string (default: '1.0')."
+            }
+          },
+          "required": ["name", "content"]
+        }
+      },
+      {
+        "name": "skillvault_update_skill",
+        "displayName": "Update Skill",
+        "toolReferenceName": "skillvault_update_skill",
+        "modelDescription": "Update an existing SkillVault skill in the GitHub repository. Supports partial updates — only provided fields are changed. Requires user confirmation before writing to GitHub.",
+        "description": "Update an existing skill in the GitHub repository.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The file path of the skill to update (e.g. skills/react-hooks.md)."
+            },
+            "content": {
+              "type": "string",
+              "description": "New markdown body content. Omit to keep existing."
+            },
+            "tags": {
+              "type": "string",
+              "description": "Comma-separated tags. Omit to keep existing."
+            },
+            "tech": {
+              "type": "string",
+              "description": "Comma-separated technologies. Omit to keep existing."
+            },
+            "ai": {
+              "type": "string",
+              "description": "Comma-separated AI targets. Omit to keep existing."
+            },
+            "version": {
+              "type": "string",
+              "description": "New version string. Omit to keep existing."
+            }
+          },
+          "required": ["path"]
+        }
+      },
+      {
+        "name": "skillvault_delete_skill",
+        "displayName": "Delete Skill",
+        "toolReferenceName": "skillvault_delete_skill",
+        "modelDescription": "Permanently delete a SkillVault skill from the GitHub repository. This is irreversible. Requires user confirmation before deleting.",
+        "description": "Delete a skill from the GitHub repository.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The file path of the skill to delete (e.g. skills/react-hooks.md)."
+            }
+          },
+          "required": ["path"]
+        }
+      },
+      {
+        "name": "skillvault_toggle_favorite",
+        "displayName": "Toggle Favorite",
+        "toolReferenceName": "skillvault_toggle_favorite",
+        "modelDescription": "Toggle a SkillVault skill as a favorite. Favorites appear in a separate tab for quick access (max 5).",
+        "description": "Add or remove a skill from favorites.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The file path of the skill to favorite/unfavorite."
+            }
+          },
+          "required": ["path"]
+        }
+      },
+      {
+        "name": "skillvault_refresh_skills",
+        "displayName": "Refresh Skills",
+        "toolReferenceName": "skillvault_refresh_skills",
+        "modelDescription": "Refresh the SkillVault skill list from the GitHub repository, fetching the latest manifest.",
+        "description": "Refresh skills from the GitHub repository.",
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
       }
     ],
     "configuration": {
