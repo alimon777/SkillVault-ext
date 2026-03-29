@@ -48,8 +48,52 @@
         "title": "SkillVault: Apply Skill"
       },
       {
+        "command": "skillvault.removeApplied",
+        "title": "SkillVault: Remove Applied Skill"
+      },
+      {
         "command": "skillvault.setRepo",
-        "title": "SkillVault: Set GitHub Repository"
+        "title": "SkillVault: Configure Repository"
+      },
+      {
+        "command": "skillvault.connect",
+        "title": "SkillVault: Sign in with GitHub"
+      },
+      {
+        "command": "skillvault.openSettings",
+        "title": "SkillVault: Open Settings"
+      },
+      {
+        "command": "skillvault.createRepo",
+        "title": "SkillVault: Create New Repository"
+      },
+      {
+        "command": "skillvault.generateManifest",
+        "title": "SkillVault: Generate Manifest"
+      },
+      {
+        "command": "skillvault.addSkill",
+        "title": "SkillVault: Add a Skill"
+      },
+      {
+        "command": "skillvault.editSkill",
+        "title": "SkillVault: Edit Skill"
+      },
+      {
+        "command": "skillvault.deleteSkill",
+        "title": "SkillVault: Delete Skill"
+      },
+      {
+        "command": "skillvault.toggleFavorite",
+        "title": "SkillVault: Toggle Favorite"
+      },
+      {
+        "command": "skillvault.syncSkill",
+        "title": "SkillVault: Sync Outdated Skill"
+      },
+      {
+        "command": "skillvault.openLocalFile",
+        "title": "SkillVault: Open Applied Instructions File"
       }
     ],
     "configuration": {

@@ -45,12 +45,11 @@ export class GitHubClient {
     throw new Error(`${path} is not a file`);
   }
 
-  /** Create or update a file in the repo */
+  /** Create or update a file in the repo. Auto-fetches existing SHA if needed. */
   async writeFile(
     path: string,
     content: string,
-    message: string,
-    existingSha?: string
+    message: string
   ): Promise<string> {
     const encoded = Buffer.from(content).toString("base64");
     const params: {
@@ -67,9 +66,15 @@ export class GitHubClient {
       message,
       content: encoded,
     };
-    if (existingSha) {
-      params.sha = existingSha;
+
+    // If file already exists, we need its SHA for the update
+    try {
+      const existing = await this.fetchFile(path);
+      params.sha = existing.sha;
+    } catch {
+      // File doesn't exist yet — create (no sha needed)
     }
+
     const res = await this.octokit.repos.createOrUpdateFileContents(params);
     return res.data.content?.sha ?? "";
   }
@@ -129,5 +134,17 @@ export class GitHubClient {
       generatedAt: new Date().toISOString(),
       skills,
     };
+  }
+
+  /** Delete a file from the repo */
+  async deleteFile(path: string, message: string): Promise<void> {
+    const { sha } = await this.fetchFile(path);
+    await this.octokit.repos.deleteFile({
+      owner: this.owner,
+      repo: this.repo,
+      path,
+      message,
+      sha,
+    });
   }
 }

@@ -31,6 +31,15 @@ export interface Manifest {
   skills: ManifestEntry[];
 }
 
+/** Tracks a skill applied to the local workspace */
+export interface AppliedSkill {
+  path: string;
+  name: string;
+  sha: string;
+  appliedAt: string;
+  localFile: string;
+}
+
 export interface SourceSkillRef {
   path: string;
   importedSha: string;
