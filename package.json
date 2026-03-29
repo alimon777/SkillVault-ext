@@ -1,0 +1,91 @@
+{
+  "name": "skillvault",
+  "displayName": "SkillVault",
+  "description": "Turn your GitHub repo into a structured, queryable library of AI instruction skills.",
+  "version": "0.1.0",
+  "publisher": "alimon",
+  "license": "AGPL-3.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alimon777/skillvault"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "skillvault",
+          "title": "SkillVault",
+          "icon": "media/vault.svg"
+        }
+      ]
+    },
+    "views": {
+      "skillvault": [
+        {
+          "type": "webview",
+          "id": "skillvault.sidebar",
+          "name": "Skills"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "skillvault.refresh",
+        "title": "SkillVault: Refresh Skills"
+      },
+      {
+        "command": "skillvault.applySkill",
+        "title": "SkillVault: Apply Skill"
+      },
+      {
+        "command": "skillvault.setRepo",
+        "title": "SkillVault: Set GitHub Repository"
+      }
+    ],
+    "configuration": {
+      "title": "SkillVault",
+      "properties": {
+        "skillvault.repo": {
+          "type": "string",
+          "default": "",
+          "description": "Your GitHub skills repository (e.g., username/my-skills)"
+        },
+        "skillvault.pollInterval": {
+          "type": "number",
+          "default": 15,
+          "description": "How often to check for skill updates (minutes)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
+    "watch": "npm run build -- --watch",
+    "lint": "eslint src/",
+    "test": "vitest run",
+    "package": "npx @vscode/vsce package",
+    "publish": "npx @vscode/vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  },
+  "dependencies": {
+    "@octokit/rest": "^21.0.0"
+  }
+}
