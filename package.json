@@ -3,7 +3,7 @@
   "displayName": "SkillVault",
   "description": "Turn your GitHub repo into a structured, queryable library of AI instruction skills.",
   "version": "0.1.0",
-  "publisher": "alimon",
+  "publisher": "AlimonNA",
   "license": "AGPL-3.0",
   "engines": {
     "vscode": "^1.99.0"
